@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cones Trufados – Apostila</title>
+<meta name="claude:search" content="Página de vendas para uma apostila digital de cones trufados para vender em casa. Tem contador de oferta, lista de receitas e conteúdo, dois planos de preço, garantia de 7 dias, perguntas frequentes e seção sobre a autora. Visual chocolate, branco e rosa-morango, no estilo de landing page de infoproduto de confeitaria.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: confeitaria caseira, direta e calorosa, com cara de marca profissional
+   IDEA: a vitrine de uma doceria — o cone em destaque, etiqueta de preço, cardápio de sabores
+   PICTURE: cone trufado ilustrado + capa da apostila no topo; cardápio de sabores como etiquetas
+   COLOUR/TYPE: chocolate #3a1f16 dominante, branco, rosa-morango #e5466e como único acento; Outfit 800 + Inter
+   LAYOUT: barra de oferta fixa, topo em faixa chocolate, seções brancas e uma faixa chocolate para os planos */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#1a0f0b);--soft:light-dark(#fbf3ee,#24150f);--ink:light-dark(#2a1610,#f6ece6);--mute:light-dark(#6e5249,#c9b2a8);--choc:#3a1f16;--choc2:#4d2a1e;--pink:#e5466e;--pinkd:#c7325a;--line:light-dark(#ecdcd3,#3b261d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Outfit,system-ui,sans-serif;line-height:1.08;text-wrap:balance;margin:0}
+h2{font-size:clamp(28px,4vw,42px);font-weight:800}
+.band{padding:clamp(44px,6vw,88px) max(5vw,16px)}.wrap{max-width:1120px;margin:0 auto}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:14px 28px;border-radius:14px;background:var(--pink);color:#fff;font:800 17px/1.2 Outfit,sans-serif;text-decoration:none;text-align:center;box-shadow:0 10px 24px rgba(229,70,110,.35);transition:transform .15s,background .15s}
+.btn:hover{background:var(--pinkd);transform:translateY(-2px)}.btn:active{transform:translateY(0)}.btn:focus-visible{outline:3px solid #ffd2de;outline-offset:3px}
+.note{font-size:13px;color:var(--mute)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.offer{position:sticky;top:0;z-index:10;background:var(--pink);color:#fff;text-align:center;padding:10px 16px;font:600 14px/1.3 Inter,sans-serif;display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:center;align-items:center}
+.clock{display:flex;gap:6px}.clock b{font:800 18px/1 Outfit,sans-serif;background:rgba(0,0,0,.18);border-radius:8px;padding:6px 8px;min-width:44px;font-variant-numeric:tabular-nums}.clock small{display:block;font:600 10px/1.2 Inter;opacity:.85;margin-top:2px}
+</style>
+<div class="offer" role="timer"><span id="offerTxt">Condição exclusiva liberada até:</span>
+  <div class="clock"><div><b id="hh">00</b><small>horas</small></div><div><b id="mm">00</b><small>min</small></div><div><b id="ss">00</b><small>seg</small></div></div>
+</div>
+
+<style>
+.hero{background:var(--choc);color:#fff7f2}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(24px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(34px,5vw,54px);font-weight:800;margin:14px 0 16px}
+.hero p.lead{font-size:18px;color:#f0d9cf;max-width:34em;margin:0 0 22px}
+.tag{display:inline-block;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:99px;padding:6px 14px;font:600 13px Inter}
+.price{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:0 0 18px}
+.price s{color:#d4b3a6;font-size:17px}.price strong{font:800 clamp(40px,5vw,52px)/1 Outfit;color:#fff;white-space:nowrap}.price>span{color:#f0d9cf;font-size:14px;white-space:nowrap}
+.hero .btn{max-width:440px}
+.trust{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:16px;font-size:14px;color:#e9cfc4}
+.art{position:relative;aspect-ratio:1/1;max-height:520px;width:100%}
+.art svg{width:100%;height:100%;display:block}
+@media(max-width:820px){.hero .wrap{grid-template-columns:1fr}.art{max-width:380px;margin:0 auto;order:-1}.hero .btn{max-width:none}}
+</style>
+<header class="hero band">
+ <div class="wrap">
+  <div>
+   <span class="tag">Apostila digital · acesso imediato</span>
+   <h1 id="headline">Fature vendendo <span style="color:var(--pink)">cones trufados</span>, pudins e barras recheadas feitos na sua cozinha</h1>
+   <p class="lead">Mais de 25 sabores de cones trufados com montagem passo a passo e planilha de precificação. No Plano Completo, você leva também receitas de pudins e de barras recheadas.</p>
+   <div class="price"><s>De R$ <span class="v" data-k="deComum"></span></s><strong>R$ <span class="v" data-k="porComum"></span></strong><span>Plano Básico · Completo por R$ <span class="v" data-k="porPremium"></span></span></div>
+   <a class="btn" href="#planos">Quero começar a vender cones</a>
+   <div class="trust"><span>✓ Garantia de 7 dias</span><span>✓ Pix ou cartão</span><span>✓ Planilha de preço inclusa</span></div>
+  </div>
+  <div class="art" aria-hidden="true">
+   <svg viewBox="0 0 400 400">
+    <defs>
+     <linearGradient id="cone" x1="0" x2="1"><stop offset="0" stop-color="#c98a4b"/><stop offset=".55" stop-color="#e2a865"/><stop offset="1" stop-color="#b8763b"/></linearGradient>
+     <linearGradient id="choc" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#6b3a27"/><stop offset="1" stop-color="#3a1f16"/></linearGradient>
+     <pattern id="waf" width="22" height="22" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="22" height="22" fill="none"/><path d="M0 0H22M0 0V22" stroke="#9c6132" stroke-width="2" opacity=".55"/></pattern>
+    </defs>
+    <circle cx="200" cy="210" r="170" fill="#4d2a1e"/>
+    <rect x="186" y="96" width="170" height="232" rx="14" fill="#fff7f2" transform="rotate(8 270 212)"/>
+    <g transform="rotate(8 270 212)">
+     <rect x="186" y="96" width="170" height="64" rx="14" fill="#e5466e"/><rect x="186" y="140" width="170" height="20" fill="#e5466e"/>
+     <text x="271" y="124" text-anchor="middle" font-family="Outfit" font-weight="800" font-size="17" fill="#fff">APOSTILA</text>
+     <text x="271" y="146" text-anchor="middle" font-family="Inter" font-weight="600" font-size="11" fill="#ffe3ea">receitas + precificação</text>
+     <text x="271" y="196" text-anchor="middle" font-family="Outfit" font-weight="800" font-size="24" fill="#3a1f16">Cones</text>
+     <text x="271" y="224" text-anchor="middle" font-family="Outfit" font-weight="800" font-size="24" fill="#3a1f16">Trufados</text>
+     <rect x="214" y="248" width="114" height="8" rx="4" fill="#ecdcd3"/><rect x="226" y="264" width="90" height="8" rx="4" fill="#ecdcd3"/><rect x="236" y="280" width="70" height="8" rx="4" fill="#ecdcd3"/>
+    </g>
+    <ellipse cx="148" cy="360" rx="70" ry="10" fill="#000" opacity=".25"/>
+    <g transform="rotate(-14 150 230)">
+     <path d="M98 150 L202 150 L152 352 Z" fill="url(#cone)"/><path d="M98 150 L202 150 L152 352 Z" fill="url(#waf)"/>
+     <path d="M90 152 Q150 70 210 152 Z" fill="url(#choc)"/>
+     <path d="M92 150 Q150 166 208 150 L206 176 Q196 196 186 172 Q176 198 166 172 Q154 204 144 174 Q132 196 122 172 Q110 192 100 170 Z" fill="#4a2619"/>
+     <path d="M112 118 Q150 92 186 116" stroke="#fff7f2" stroke-width="5" fill="none" stroke-linecap="round" opacity=".9"/>
+     <circle cx="128" cy="108" r="5" fill="#e5466e"/><circle cx="160" cy="96" r="5" fill="#fff7f2"/><circle cx="178" cy="112" r="4" fill="#e5466e"/><circle cx="144" cy="122" r="3.5" fill="#f2c94c"/>
+     <path d="M110 136 Q118 128 128 134" stroke="#8a4b33" stroke-width="3" fill="none" stroke-linecap="round"/>
+    </g>
+   </svg>
+  </div>
+ </div>
+</header>
+
+<style>
+.video{background:var(--soft)}
+.video .wrap{max-width:860px;text-align:center}
+.vbox{margin:24px auto 0;aspect-ratio:16/9;border-radius:18px;background:var(--choc);display:grid;place-items:center;color:#f0d9cf;overflow:hidden;box-shadow:0 20px 40px rgba(58,31,22,.18)}
+.vbox iframe{width:100%;height:100%;border:0}
+.play{width:76px;height:76px;border-radius:50%;background:var(--pink);display:grid;place-items:center;margin:0 auto 10px}
+</style>
+<section class="video band">
+ <div class="wrap">
+  <h2>Assista e veja como funciona</h2>
+  <div class="vbox" id="vbox"><div><div class="play"><svg width="28" height="28" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="#fff"/></svg></div>Seu vídeo de apresentação entra aqui</div></div>
+ </div>
+</section>
+
+<style>
+.learn .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(24px,4vw,64px);align-items:start}
+.learn p{color:var(--mute);max-width:32em}
+.checks{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.checks li{background:var(--soft);border-radius:12px;padding:12px 14px 12px 42px;position:relative;font-weight:600}
+.checks li::before{content:"";position:absolute;left:14px;top:15px;width:18px;height:18px;border-radius:50%;background:var(--pink) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12l5 5 9-10' stroke='white' stroke-width='3.5' fill='none'/%3E%3C/svg%3E") center/12px no-repeat}
+@media(max-width:820px){.learn .wrap{grid-template-columns:1fr}}
+@media(max-width:480px){.checks{grid-template-columns:1fr}}
+</style>
+<section class="learn band">
+ <div class="wrap">
+  <div>
+   <h2>Tudo o que você precisa para produzir e vender</h2>
+   <p>Da escolha do chocolate até a etiqueta na embalagem: a apostila mostra cada etapa e já entrega o preço certo para cobrar em cada sabor.</p>
+   <a class="btn" href="#planos" style="max-width:360px;margin-top:20px">Quero a apostila completa</a>
+  </div>
+  <ul class="checks" id="checks"></ul>
+ </div>
+</section>
+
+<style>
+.menu{background:var(--choc);color:#fff7f2}
+.menu h2{margin-bottom:8px}.menu p{color:#e9cfc4;margin:0 0 24px}
+.flavors{display:flex;flex-wrap:wrap;gap:10px}
+.flavors span{border:1px solid rgba(255,255,255,.22);border-radius:99px;padding:8px 14px;font-weight:600;font-size:15px;background:rgba(255,255,255,.04);transition:background .15s}
+.flavors span:hover{background:rgba(229,70,110,.25)}
+</style>
+<section class="menu band">
+ <div class="wrap">
+  <h2><span id="nFlav"></span> sabores para montar seu cardápio</h2>
+  <p>Receita base + variações prontas para vender o ano todo.</p>
+  <div class="flavors" id="flavors"></div>
+ </div>
+</section>
+
+<style>
+.why h2{text-align:center;margin-bottom:28px}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.card{border:1px solid var(--line);border-radius:18px;padding:24px;background:var(--bg)}
+.card i{display:grid;place-items:center;width:52px;height:52px;border-radius:14px;background:var(--soft);margin-bottom:14px}
+.card h3{font-size:21px;margin-bottom:6px}.card p{margin:0;color:var(--mute)}
+@media(max-width:820px){.cards{grid-template-columns:1fr}}
+</style>
+<section class="why band">
+ <div class="wrap">
+  <h2>Por que começar a vender cones trufados agora</h2>
+  <div class="cards">
+   <div class="card"><i><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#e5466e" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></i><h3>No seu horário</h3><p>Você produz quando der, no seu ritmo, sem patrão e sem horário fixo.</p></div>
+   <div class="card"><i><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#e5466e" stroke-width="2"><path d="M3 10l9-6 9 6v10H3z"/><path d="M9 20v-6h6v6"/></svg></i><h3>Começa em casa</h3><p>Ingredientes de mercado e utensílios comuns. Sem loja, sem funcionário.</p></div>
+   <div class="card"><i><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#e5466e" stroke-width="2"><path d="M4 19l5-6 4 3 7-9"/><path d="M15 7h5v5"/></svg></i><h3>Vende o ano todo</h3><p>Doce de presente, de festa e de impulso: tem procura em qualquer época.</p></div>
+  </div>
+ </div>
+</section>
+
+<style>
+.who{background:var(--soft)}
+.who .wrap{max-width:860px}.who h2{margin-bottom:20px}
+.who ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.who li{background:var(--bg);border-radius:12px;padding:14px 16px 14px 48px;position:relative}
+.who li::before{content:"♥";position:absolute;left:18px;top:13px;color:var(--pink);font-size:18px}
+</style>
+<section class="who band">
+ <div class="wrap">
+  <h2>Para quem é esta apostila</h2>
+  <ul>
+   <li>Para quem está sem emprego ou com as contas apertadas e quer uma renda trabalhando de casa.</li>
+   <li>Para mães que querem ganhar dinheiro sem ficar longe dos filhos.</li>
+   <li>Para quem quer fazer o próprio horário e ser a própria chefe.</li>
+   <li>Para quem quer montar um negócio de doces sem ponto fixo, só com encomenda, delivery e retirada.</li>
+   <li>Para quem já faz doces e quer um produto novo, bonito e lucrativo no cardápio.</li>
+  </ul>
+ </div>
+</section>
+
+<style>
+.proof h2{text-align:center;margin-bottom:8px}.proof .sub{text-align:center;color:var(--mute);margin:0 0 24px}
+.shots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.shot{aspect-ratio:9/14;border-radius:16px;border:2px dashed var(--line);display:grid;place-items:center;text-align:center;padding:16px;color:var(--mute);font-size:14px;background:var(--soft);overflow:hidden}
+.shot img{width:100%;height:100%;object-fit:cover}
+@media(max-width:820px){.shots{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.shots{grid-template-columns:1fr}.shot{aspect-ratio:3/4}}
+</style>
+<section class="proof band">
+ <div class="wrap">
+  <h2>O que dizem as alunas</h2>
+  <p class="sub">Espaço para os prints reais das suas alunas.</p>
+  <div class="shots"><div class="shot">Print de depoimento 1</div><div class="shot">Print de depoimento 2</div><div class="shot">Print de depoimento 3</div></div>
+ </div>
+</section>
+
+<style>
+.anchor .wrap{max-width:720px}
+.anchor h2{text-align:center;margin-bottom:22px}
+.bill{border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.bill div{display:flex;justify-content:space-between;gap:16px;padding:16px 20px;border-bottom:1px solid var(--line)}
+.bill div span:last-child{white-space:nowrap;font-weight:600}
+.bill .tot{background:var(--soft)}.bill .tot span:last-child{text-decoration:line-through;color:var(--mute)}
+.bill .now{background:var(--choc);color:#fff;border:0;font:800 20px Outfit}.bill .now span:last-child{color:#fff}
+.anchor .btn{margin-top:20px}
+</style>
+<section class="anchor band">
+ <div class="wrap">
+  <h2>Tudo o que vem no Plano Completo</h2>
+  <div class="bill" id="bill"></div>
+  <a class="btn" href="#planos">Ver os planos</a>
+ </div>
+</section>
+
+<style>
+.plans{background:var(--choc);color:#fff7f2}
+.plans h2{text-align:center}.plans .sub{text-align:center;color:#e9cfc4;margin:10px 0 28px}
+.pgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;max-width:900px;margin:0 auto;align-items:start}
+.plan{background:#fff;color:#2a1610;border-radius:22px;padding:28px;position:relative}
+.plan.top{outline:3px solid var(--pink)}
+.ribbon{position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:var(--pink);color:#fff;font:800 13px Outfit;padding:6px 14px;border-radius:99px;white-space:nowrap}
+.plan h3{font-size:24px;margin:4px 0 10px}
+.plan .p{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:16px}.plan .p s{color:#8a6a5f}.plan .p strong{font:800 44px/1 Outfit;white-space:nowrap}
+.plan ul{list-style:none;margin:0 0 22px;padding:0;display:grid;gap:9px}
+.plan li{padding-left:28px;position:relative;font-size:15px}.plan li::before{content:"✓";position:absolute;left:4px;color:var(--pink);font-weight:800}
+.plan li.b::before{content:"+"}
+.plan .btn.alt{background:#3a1f16;box-shadow:none}.plan .btn.alt:hover{background:#4d2a1e}
+@media(max-width:760px){.pgrid{grid-template-columns:1fr}.plan.top{order:-1}}
+</style>
+<section class="plans band" id="planos">
+ <div class="wrap">
+  <h2>Escolha seu acesso</h2>
+  <p class="sub">Duas opções. Escolha a que cabe melhor no seu momento.</p>
+  <div class="pgrid">
+   <div class="plan top"><span class="ribbon">Mais escolhido</span><h3>Plano Completo</h3>
+    <div class="p"><s>De R$ <span class="v" data-k="dePremium"></span></s><strong>R$ <span class="v" data-k="porPremium"></span></strong></div>
+    <ul id="premiumList"></ul>
+    <a class="btn" id="ckPremium" href="#">Quero o Completo</a></div>
+   <div class="plan"><h3>Plano Básico</h3>
+    <div class="p"><s>De R$ <span class="v" data-k="deComum"></span></s><strong>R$ <span class="v" data-k="porComum"></span></strong></div>
+    <ul id="comumList"></ul>
+    <a class="btn alt" id="ckComum" href="#">Quero o Básico</a></div>
+  </div>
+ </div>
+</section>
+
+<style>
+.guar .wrap{max-width:860px;display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:center}
+.seal{width:150px;height:150px;border-radius:50%;background:var(--pink);color:#fff;display:grid;place-items:center;text-align:center;font:800 18px/1.1 Outfit;box-shadow:0 0 0 8px var(--soft),0 0 0 10px var(--pink)}
+.seal b{display:block;font-size:46px}
+.guar p{color:var(--mute);margin:10px 0 0}
+@media(max-width:600px){.guar .wrap{grid-template-columns:1fr;text-align:center}.seal{margin:0 auto}}
+</style>
+<section class="guar band">
+ <div class="wrap">
+  <div class="seal"><div><b>7</b>dias de<br>garantia</div></div>
+  <div><h2>Teste sem risco</h2>
+   <p>Você tem 7 dias para ler, testar as receitas e decidir. Se achar que não valeu, é só pedir o reembolso dentro do prazo e recebe 100% do valor de volta, sem burocracia.</p></div>
+ </div>
+</section>
+
+<style>
+.faq{background:var(--soft)}.faq .wrap{max-width:820px}.faq h2{margin-bottom:20px}
+details{background:var(--bg);border-radius:14px;margin-bottom:10px}
+summary{cursor:pointer;list-style:none;padding:18px 52px 18px 20px;font-weight:600;position:relative;min-height:44px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:20px;top:14px;font:800 24px Outfit;color:var(--pink);transition:transform .2s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{margin:0;padding:0 20px 18px;color:var(--mute)}
+summary:focus-visible{outline:3px solid var(--pink);border-radius:14px}
+</style>
+<section class="faq band">
+ <div class="wrap">
+  <h2>Perguntas frequentes</h2>
+  <div id="faq"></div>
+ </div>
+</section>
+
+<style>
+.me .wrap{display:grid;grid-template-columns:320px 1fr;gap:clamp(24px,4vw,56px);align-items:center}
+.photo{aspect-ratio:4/5;border-radius:22px;background:var(--soft);border:2px dashed var(--line);display:grid;place-items:center;color:var(--mute);text-align:center;padding:20px}
+.me p{color:var(--mute)}
+@media(max-width:760px){.me .wrap{grid-template-columns:1fr}.photo{max-width:320px;margin:0 auto}}
+</style>
+<section class="me band">
+ <div class="wrap">
+  <div class="photo">Sua foto aqui</div>
+  <div><h2>Quem sou eu</h2>
+   <p>Espaço para a sua história: há quanto tempo você trabalha com confeitaria, como começou a vender e por que criou esta apostila.</p>
+   <p>Conte resultados reais seus (vendas, alunas, tempo de experiência). É o que mais gera confiança nesta seção.</p>
+   <a class="btn" href="#planos" style="max-width:360px;margin-top:8px">Quero começar hoje</a></div>
+ </div>
+</section>
+
+<style>
+footer{background:var(--choc);color:#d9bfb4;text-align:center;font-size:13px;padding:28px 16px}
+footer a{color:#fff7f2}
+</style>
+<footer><p>© <span id="yr"></span> <span class="v" data-k="marca"></span> · Todos os direitos reservados</p></footer>
+
+<script>
+{
+/* ===== EDITE AQUI ===== */
+const CFG={
+ marca:"Docinho de Casa",
+ deComum:"147,00", porComum:"9,90",          /* Plano Básico */
+ dePremium:"480,00", porPremium:"19,90",       /* Plano Completo */
+ checkoutComum:"https://pay.kiwify.com.br/m2iuLvb", checkoutPremium:"https://pay.kiwify.com.br/lggHZTq",
+ videoEmbed:"",
+ mostrarDepoimentos:false, /* true quando os prints reais forem colocados */
+ mostrarSobre:false,       /* true quando a seção Quem sou eu tiver foto e história */            /* link de embed do YouTube/Vimeo/Panda; vazio mostra o espaço reservado */
+ prazo:"",                 /* só preencha com uma data real de fim de oferta, ex.: "2026-12-15T23:59". Vazio = barra de contagem escondida */
+ valores:["Apostila Cones trufados lucrativos","Planilha de precificação","Guia Comece por aqui","Barras recheadas na prática","O pudim perfeito","12 receitas de mini pudins","Pudins clássicos","Os segredos dos doces perfeitos","Higiene na produção de doces","Formas e utensílios","Lista de materiais","Por quanto vender seus doces","Estratégias de preço e promoções","Embalagens que vendem","Fotos que vendem doces","Como vender seus doces","Marketing para seu negócio","Como entregar seus doces"],
+ conteudo:["Diferença entre chocolate nobre e fracionado","Como escolher a casquinha","Casquinha sempre crocante","Montagem passo a passo","Decoração que vende","Receita base","Mais de 25 sabores","Conservação e validade","Embalagem e etiqueta","Preço de cada cone","Planilha de precificação pronta","Onde e como vender"],
+ sabores:["Brigadeiro","Ninho","Avelã","Ninho com avelã","Avelã crocante","Morango com avelã","Morango","Maracujá","Torta de limão","Frutas vermelhas","Romeu e Julieta","Beijinho","Chocolate com coco","Churros","Doce de leite","Paçoca","Crocante de caramelo","Cookies","Maltado crocante","Caramelo salgado","Cappuccino","Creme belga","Milho verde","Chocolate com especiarias","Brigadeiro de mel","Chocolate com pimenta"],
+ comum:["Apostila Cones trufados lucrativos","Planilha de precificação","Guia Comece por aqui","Acesso imediato","Garantia de 7 dias"],
+ premium:["Tudo do Plano Básico"],
+ premiumBonus:["Barras recheadas na prática","3 e-books de pudins (O pudim perfeito, 12 mini pudins e Pudins clássicos)","Os segredos dos doces perfeitos","Higiene, formas, utensílios e lista de materiais","Por quanto vender e Estratégias de preço","Embalagens que vendem e Fotos que vendem doces","Como vender, Marketing e Como entregar","Garantia de 7 dias"],
+ faq:[["Quais as formas de pagamento?","Pix ou cartão de crédito."],["Como recebo o material?","Logo após a confirmação do pagamento, o acesso chega no seu e-mail."],["Qual a diferença entre os planos?","O Básico traz a apostila de cones trufados, a planilha de precificação e o guia de início. O Completo traz tudo isso e mais 15 e-books de receitas, produção, preço, embalagem, vendas e entrega."],["Tenho garantia?","Sim. Você tem 7 dias para pedir o reembolso de 100% do valor."],["Preciso ter experiência?","Não. As receitas são explicadas passo a passo, do zero."],["O material é físico?","Não. Todo o material é digital, em PDF e planilha, para ler no celular, no computador ou imprimir."]]
+};
+/* ====================== */
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+document.querySelectorAll('.v').forEach(e=>e.textContent=CFG[e.dataset.k]??'');
+document.getElementById('checks').innerHTML=CFG.conteudo.map(t=>`<li>${esc(t)}</li>`).join('');
+document.getElementById('flavors').innerHTML=CFG.sabores.map(t=>`<span>${esc(t)}</span>`).join('');
+document.getElementById('nFlav').textContent=CFG.sabores.length;
+document.getElementById('comumList').innerHTML=CFG.comum.map(t=>`<li>${esc(t)}</li>`).join('');
+document.getElementById('premiumList').innerHTML=CFG.premium.map(t=>`<li>${esc(t)}</li>`).join('')+CFG.premiumBonus.map(t=>`<li class="b">${esc(t)}</li>`).join('');
+document.getElementById('ckComum').href=CFG.checkoutComum;document.getElementById('ckPremium').href=CFG.checkoutPremium;
+document.getElementById('bill').innerHTML=CFG.valores.map(n=>`<div><span>${esc(n)}</span><span>✓</span></div>`).join('')+`<div class="now"><span>Plano Completo</span><span>R$ ${esc(CFG.porPremium)}</span></div>`;
+document.getElementById('faq').innerHTML=CFG.faq.map(([q,a])=>`<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('');
+if(CFG.videoEmbed){const f=document.createElement('iframe');f.src=CFG.videoEmbed;f.title='Vídeo de apresentação';f.allow='autoplay; fullscreen';const vb=document.getElementById('vbox');vb.textContent='';vb.appendChild(f);}
+document.getElementById('yr').textContent=new Date().getFullYear();
+if(!CFG.videoEmbed)document.querySelector('section.video').style.display='none';
+if(!CFG.mostrarDepoimentos)document.querySelector('section.proof').style.display='none';
+if(!CFG.mostrarSobre)document.querySelector('section.me').style.display='none';
+const end=()=>new Date(CFG.prazo);
+const pad=n=>String(n).padStart(2,'0');
+const tick=()=>{let s=Math.max(0,Math.floor((end()-new Date())/1000));document.getElementById('hh').textContent=pad(Math.floor(s/3600));document.getElementById('mm').textContent=pad(Math.floor(s%3600/60));document.getElementById('ss').textContent=pad(s%60)};
+if(CFG.prazo){tick();setInterval(tick,1000);}else{document.querySelector('.offer').style.display='none';}
+}
+</script>
+</body>
+</html>
